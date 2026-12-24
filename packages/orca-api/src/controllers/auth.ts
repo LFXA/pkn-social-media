@@ -235,6 +235,10 @@ const AuthController = {
       'github',
       { failureRedirect: `${process.env.FRONTEND_URL}?auth=social&responseType=error`, session: false },
       async (err, user) => {
+        if (err || !user) {
+          return res.redirect(`${process.env.FRONTEND_URL}?auth=social&responseType=error`);
+        }
+
         req.login(user, { session: false }, async (error) => {
           if (error) return next(error);
 
@@ -258,6 +262,10 @@ const AuthController = {
       'google',
       { failureRedirect: `${process.env.FRONTEND_URL}?auth=social&responseType=error`, session: false },
       async (err, user) => {
+        if (err || !user) {
+          return res.redirect(`${process.env.FRONTEND_URL}?auth=social&responseType=error`);
+        }
+
         req.login(user, { session: false }, async (error) => {
           if (error) return next(error);
 
@@ -281,6 +289,10 @@ const AuthController = {
       'facebook',
       { failureRedirect: `${process.env.FRONTEND_URL}?auth=social&responseType=error`, session: false },
       async (err, user) => {
+        if (err || !user) {
+          return res.redirect(`${process.env.FRONTEND_URL}?auth=social&responseType=error`);
+        }
+
         req.login(user, { session: false }, async (error) => {
           if (error) return next(error);
 

@@ -37,6 +37,10 @@ app.use('/', routes);
 
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err);
+  // A malformed ID or query value is the caller's mistake, not a server error.
+  if (err.name === 'CastError') {
+    return res.status(400).json({ message: 'Invalid request.' });
+  }
   res.status(err.status || 500).json({
     message: err.message || 'Internal server error',
   });
