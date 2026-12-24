@@ -142,7 +142,7 @@ export const getNewMembers = async (userId?: string): Promise<any> => {
 };
 
 export const updateUser = async (id: string, fieldsToUpdate: any): Promise<any> => {
-  const user = await User.findOneAndUpdate({ _id: id }, { ...fieldsToUpdate }, { new: true })
+  const user = await User.findOneAndUpdate({ _id: id }, { ...fieldsToUpdate }, { returnDocument: 'after' })
     .populate('posts')
     .populate('likes');
   return user;
@@ -154,7 +154,7 @@ export const deleteUser = async (id: string): Promise<any> => {
 };
 
 export const updateUserBanned = async (id: string, banned: boolean): Promise<any> => {
-  const user = await User.findOneAndUpdate({ _id: id }, { banned: banned }, { new: true });
+  const user = await User.findOneAndUpdate({ _id: id }, { banned: banned }, { returnDocument: 'after' });
 
   return user;
 };

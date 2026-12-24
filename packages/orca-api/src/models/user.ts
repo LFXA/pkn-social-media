@@ -154,13 +154,12 @@ export interface IUser extends Document {
   isValidPassword: (password: string) => Promise<boolean>;
 }
 
-UserSchema.pre<IUser>('save', async function (next) {
+UserSchema.pre<IUser>('save', async function () {
   if (this.password) {
     const hash = await bcrypt.hash(this.password, 10);
 
     this.password = hash;
   }
-  next();
 });
 
 UserSchema.methods.isValidPassword = async function (password) {

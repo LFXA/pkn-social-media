@@ -94,15 +94,14 @@ export const deleteNotification = async (id: string): Promise<any> => {
 };
 
 export const updateNotificationSeen = async (userId: string): Promise<any> => {
-  const notifications = await Notification.updateMany({ user: userId, seen: false }, { seen: true }, { multi: true });
+  const notifications = await Notification.updateMany({ user: userId, seen: false }, { seen: true });
   return notifications;
 };
 
 export const updateMessagesNotificationSeen = async (authUserId: string, userId: string): Promise<any> => {
   const notifications = await Notification.updateMany(
     { author: userId, user: authUserId, seen: false, message: { $exists: true, $ne: null } },
-    { seen: true },
-    { multi: true }
+    { seen: true }
   );
   return notifications;
 };

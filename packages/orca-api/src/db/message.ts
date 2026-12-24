@@ -129,6 +129,6 @@ export const createMessage = async (message: string, sender: string, receiver: s
 };
 
 export const updateMessageSeen = async (sender: string, receiver: string): Promise<any> => {
-  const messages = await Message.updateMany({ sender, receiver, seen: false }, { seen: true }, { multi: true });
+  const messages = await Message.updateMany({ sender, receiver, seen: false }, { seen: true });
   return messages;
 };

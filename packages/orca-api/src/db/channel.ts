@@ -34,14 +34,14 @@ export const updateChannel = async (
   const updatedChannel = await Channel.findOneAndUpdate(
     { _id: id },
     { name, authRequired, description },
-    { new: true }
+    { returnDocument: 'after' }
   );
   return updatedChannel;
 };
 
 export const reorderChannels = async (sortedChannels: any) => {
   sortedChannels.forEach(async (channel, index) => {
-    await Channel.findOneAndUpdate({ _id: channel._id }, { order: index }, { new: true });
+    await Channel.findOneAndUpdate({ _id: channel._id }, { order: index }, { returnDocument: 'after' });
   });
 
   return 'success';

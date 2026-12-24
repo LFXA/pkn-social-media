@@ -34,7 +34,6 @@ exports.appDependencies = [
   'bcrypt',
   'cloudinary',
   'compression',
-  'connect-mongo',
   'cookie-parser',
   'cors',
   'dotenv',
