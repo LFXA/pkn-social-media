@@ -45,7 +45,7 @@ export const updateCommunity = async (
       googleLoginEnabled,
       githubLoginEnabled,
     },
-    { new: true, upsert: true }
+    { returnDocument: 'after', upsert: true }
   );
   return updatedSettings;
 };
@@ -56,12 +56,12 @@ export const updateProfile = async (
    username: string,
    about: string,
    color: string ): Promise<any> => {
-  const user = await User.findOneAndUpdate({ _id: id }, { fullName, username, about, color }, { new: true });
+  const user = await User.findOneAndUpdate({ _id: id }, { fullName, username, about, color }, { returnDocument: 'after' });
   return user;
 };
 
 export const updatePassword = async (id: string, password: string): Promise<any> => {
-  const user = await User.findOneAndUpdate({ _id: id }, { password }, { new: true });
+  const user = await User.findOneAndUpdate({ _id: id }, { password }, { returnDocument: 'after' });
   return user;
 };
 
@@ -74,7 +74,7 @@ export const updateLogo = async (logo: string, logoPublicId: string): Promise<an
     const updatedSettings = await Settings.findOneAndUpdate(
       { _id: settings._id },
       { communityLogo: logo, communityLogoPublicId: logoPublicId },
-      { new: true, upsert: true }
+      { returnDocument: 'after', upsert: true }
     );
     return updatedSettings;
   }

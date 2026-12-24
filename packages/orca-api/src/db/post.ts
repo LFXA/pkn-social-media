@@ -184,7 +184,7 @@ export const updatePost = async (
     fields.imagePublicId = '';
   }
 
-  const updatedPost = await Post.findOneAndUpdate({ _id: postId }, { ...fields }, { new: true })
+  const updatedPost = await Post.findOneAndUpdate({ _id: postId }, { ...fields }, { returnDocument: 'after' })
     .populate({
       path: 'author',
       select: '-password',
@@ -250,7 +250,7 @@ export const deletePost = async (id: string): Promise<any> => {
 };
 
 export const pinPost = async (id: string, pinned: boolean): Promise<any> => {
-  const updatedPost = await Post.findOneAndUpdate({ _id: id }, { pinned }, { new: true })
+  const updatedPost = await Post.findOneAndUpdate({ _id: id }, { pinned }, { returnDocument: 'after' })
     .populate({
       path: 'author',
       select: '-password',
