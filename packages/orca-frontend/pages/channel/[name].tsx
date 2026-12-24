@@ -35,7 +35,8 @@ const Channel: FC<ChannelProps> = ({ channel }) => {
   const authUser = useSelector((state: RootState) => state.auth.user);
 
   const { data, isFetching, isFetchingNextPage, refetch } = useInfiniteScroll({
-    key: ['postsByChannelName', channel._id],
+    key: ['postsByChannelName', channel?._id],
+    enabled: Boolean(channel?._id),
     apiCall: fetchPostsByChannelId,
     dataLimit: DataLimit.PostsByChannelName,
   });

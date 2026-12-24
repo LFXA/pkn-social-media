@@ -17,13 +17,21 @@ function getCookie(cookie, name) {
   }
 }
 
+// These run outside a request, so a failed query has to be caught here or it stops the process.
+const setOffline = (userId: string) =>
+  updateUserIsOnline(userId, false).catch((error) => console.error('Failed to set user offline:', error));
+
 setInterval(async () => {
-  const currentUsers = await onlineUsers();
-  currentUsers.forEach(async (u) => {
-    if (!users[u._id.toString()]) {
-      updateUserIsOnline(u._id, false);
-    }
-  });
+  try {
+    const currentUsers = await onlineUsers();
+    currentUsers.forEach((u) => {
+      if (!users[u._id.toString()]) {
+        setOffline(u._id);
+      }
+    });
+  } catch (error) {
+    console.error('Failed to check online users:', error);
+  }
 }, 5 * 60 * 1000);
 
 export default (httpServer) => {
@@ -64,7 +72,7 @@ export default (httpServer) => {
      * Notifications.
      */
     socket.on(Events.CREATE_NOTIFICATION, (data) => {
-      const user = users[data.user];
+      const user = users[data?.user];
       if (user) {
         console.log('Sending create notification, socketId: ', user.socketId);
         io.to(user.socketId).emit(Events.CREATE_NOTIFICATION_REQUEST, data);
@@ -72,7 +80,7 @@ export default (httpServer) => {
     });
 
     socket.on(Events.DELETE_NOTIFICATION, (data) => {
-      const user = users[data.user];
+      const user = users[data?.user];
       if (user) {
         console.log('Sending delete notification, socketId: ', user.socketId);
         io.to(user.socketId).emit(Events.DELETE_NOTIFICATION_REQUEST, data);
@@ -83,8 +91,8 @@ export default (httpServer) => {
      * Messaging.
      */
     socket.on(Events.CREATE_MESSAGE, (data) => {
-      const receiverId = data.receiver._id;
-      const senderId = data.sender._id;
+      const receiverId = data?.receiver?._id;
+      const senderId = data?.sender?._id;
       if (users[receiverId] && users[senderId]) {
         io.to(users[receiverId]?.socketId).emit(Events.SEND_MESSAGE, data);
         io.to(users[senderId]?.socketId).emit(Events.SEND_MESSAGE, data);
@@ -93,7 +101,7 @@ export default (httpServer) => {
 
     socket.on('disconnect', () => {
       console.log('Socket disconnected');
-      updateUserIsOnline(userId, false);
+      setOffline(userId);
       delete users[socket.authUser._id];
     });
   });

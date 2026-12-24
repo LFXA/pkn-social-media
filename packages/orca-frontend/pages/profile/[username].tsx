@@ -34,7 +34,8 @@ const ProfilePage: FC<ProfilePageProps> = ({ user }) => {
     isFetchingNextPage: isFetchingNextPosts,
     refetch,
   } = useInfiniteScroll({
-    key: ['postsByAuthorId', user._id],
+    key: ['postsByAuthorId', user?._id],
+    enabled: Boolean(user?._id),
     apiCall: fetchPostsByAuthorId,
     dataLimit: DataLimit.PostsByAuthorId,
   });
