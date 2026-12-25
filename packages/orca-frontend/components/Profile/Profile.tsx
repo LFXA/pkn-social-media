@@ -131,7 +131,7 @@ const Profile: FC<ProfileProps> = ({ user, queryKey }) => {
                   {user.types?.map((type: string, key) => (
                   <ImageContainer  key={key}>
                     <Image alt="type"
-                     src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/brilliant-diamond-and-shining-pearl/${type}.png`} />
+                     src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/brilliant-diamond-shining-pearl/${type}.png`} />
                     </ImageContainer>
                       ))}
                 </TypeRow>        
